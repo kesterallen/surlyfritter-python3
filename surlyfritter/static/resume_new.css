@@ -17,7 +17,6 @@ body {
   color: var(--ink);
   background: var(--page);
   font: 16px/1.35 "Liberation Sans", "Ubuntu", "Bahnschrift", "URW Gothic", "Franklin Gothic", "Helvetica", "Arial", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  /*font: 16px/1.35 "Liberation Sans", "Ubuntu", "Bahnschrift", "URW Gothic", "Helvetica", "Arial", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;*/
 }
 a { color: var(--link); text-decoration: none; text-underline-offset: .15em; }
 a:hover { text-decoration: underline; }
