@@ -83,7 +83,11 @@ h2 {
   margin-bottom: 0;
 }
 .entry:last-child { margin-bottom: 0; }
-.entry h3 { margin: 16px 0 3px; font-size: 1rem; }
+.entry li.list-heading {
+  font-size: 9.8pt;
+  margin: 8pt 0 2pt -1.15rem;
+  break-after: avoid;
+}
 .entry p { margin: 4px 0 8px; }
 .entry ul {
   margin: 8px 0 0;
@@ -91,6 +95,12 @@ h2 {
   list-style-type: none;
 }
 .entry li { margin: 0 0 11px; }
+.entry li.list-heading {
+  margin: 16px 0 3px -1.15rem;
+  list-style: none;
+  font-size: 1rem;
+  font-weight: 700;
+}
 .summary {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
