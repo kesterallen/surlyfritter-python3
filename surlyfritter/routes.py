@@ -406,20 +406,11 @@ def picture_add():
                 names["fail"].append((name, err))
 
         if len(names["fail"]) == 0:
-            status = f"""succeeded: <a href="/p/{picture.added_order}"></a>"""
+            status = f"succeeded: /p/{picture.added_order}"
         else:
             status = "failed"
 
         message = status
-        #message = f"Your picture upload {status}: {len(names["success"])} successful, {len(names["fail"])} failed.  <br/> <a href="/p/{picture.imgp_id}">New pictures</a> <br/>"
-
-        #send_email(
-        #    subject=f"Added: /p/{picture.imgp_id}",
-        #    body=f"""
-        #        Added picture {picture.img_url} (/p/{picture.imgp_id})
-        #        {message}
-        #    """,
-        #)
         return redirect(f"/picture/add?message={message}")
     else:
         # GET: Render form with optional message
