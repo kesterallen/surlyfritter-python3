@@ -65,7 +65,11 @@ a:focus-visible { outline: 3px solid #f0b429; outline-offset: 3px; border-radius
   grid-area: sidebar;
   background: #f4f0fa;
 }
-.publications { grid-area: publications; width: 100%; justify-self: stretch; }
+.publications {
+  grid-area: publications;
+  width: 100%;
+  justify-self: stretch;
+}
 .main-footer { grid-area: footer; text-align: center; }
 h2 {
   margin: 20px 0 4px;
@@ -75,6 +79,9 @@ h2 {
   line-height: 1.25;
 }
 .entry { margin: 0 0 26px; }
+.entry.publications {
+  margin-bottom: 0;
+}
 .entry:last-child { margin-bottom: 0; }
 .entry h3 { margin: 16px 0 3px; font-size: 1rem; }
 .entry p { margin: 4px 0 8px; }
@@ -189,10 +196,4 @@ h2 {
   .entry h3 { font-size: 9.8pt; margin: 8pt 0 2pt; break-after: avoid; }
   .main-column-second h3 { font-size: 8.75pt; margin: 5pt 0 1.5pt; break-after: avoid; }
   h3 { break-after: avoid; }
-
-  /* Force a page break BEFORE an element (e.g., a new section or heading) */
-  .publications {
-    break-before: page;
-    page-break-before: always; /* Legacy fallback */
-  }
 }
