@@ -372,15 +372,15 @@ def display_date(date_str: str):
         return redirect(f"/p/{picture.imgp_id}")
 
 
-#@app.route("/timejump/<int:added_order>/<int(signed=True):years>")
-#@app.route("/timejump/<int:added_order>/<float(signed=True):years>")
-#@app.route("/tj/<int:added_order>/<int(signed=True):years>")
-#@app.route("/tj/<int:added_order>/<float(signed=True):years>")
-#def timejump(added_order: int, years: float):
-#    """Display the page for "years" + the date of Picture.added_order"""
-#    with client.context():
-#        timejump_index = Picture.timejump_index(added_order, years)
-#        return redirect(f"/p/{timejump_index}")
+@app.route("/timejump/<int:added_order>/<int(signed=True):years>")
+@app.route("/timejump/<int:added_order>/<float(signed=True):years>")
+@app.route("/tj/<int:added_order>/<int(signed=True):years>")
+@app.route("/tj/<int:added_order>/<float(signed=True):years>")
+def timejump(added_order: int, years: float):
+    """Display the page for "years" + the date of Picture.added_order"""
+    with client.context():
+        timejump_index = Picture.timejump_index(added_order, years)
+        return redirect(f"/p/{timejump_index}")
 
 
 @app.route("/picture/add", methods=["GET", "POST"])
@@ -405,7 +405,10 @@ def picture_add():
             except UnboundLocalError as err:
                 names["fail"].append((name, err))
 
-        status = "succeeded" if len(names["fail"]) == 0 else "failed"
+        if len(names["fail"]) == 0:
+            status = f"""succeeded: <a href="/p/{picture.added_order}"></a>"""
+        else:
+            status = "failed"
 
         message = status
         #message = f"Your picture upload {status}: {len(names["success"])} successful, {len(names["fail"])} failed.  <br/> <a href="/p/{picture.imgp_id}">New pictures</a> <br/>"
