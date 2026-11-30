@@ -1,243 +1,199 @@
-* {box-sizing: border-box;}
-
-a {
-  text-decoration: none;
-  color: #0083F8;
+/* Fast, responsive resume stylesheet: system fonts + inline SVG icons. */
+:root {
+  color-scheme: light;
+  --ink: #202a36;
+  --muted: #526173;
+  --link: #075fb5;
+  --line: #d9e0e8;
+  --panel: #fff;
+  --page: #f2f5f8;
+  --accent: #183b5b;
 }
-a:hover {
-  text-decoration: underline;
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: clamp(0px, 2vw, 24px);
+  color: var(--ink);
+  background: var(--page);
+  font: 16px/1.35 "Liberation Sans", "Ubuntu", "Bahnschrift", "URW Gothic", "Franklin Gothic", "Helvetica", "Arial", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
-a:active {
-  color: black;
-}
-
-.wrapper {
-  max-width: 1024px;
-  margin: 0 auto;
-  font: 1.1em 'Barlow', sans-serif;
-  line-height: 1.2;
-}
-.wrapper > * {
-  background-color: #d6dbff;
-  padding: 10px;
-}
-
-.main-head {
-  border: none;
-  grid-area: header;
-  background-color: white;
-}
-.main-head h1 {
-  text-align: center;
-  font-size: 3em;
-  margin-top: 0;
-  margin-bottom: 0;
-}
-.main-head ul {
-  text-align: center;
-  margin: 1px 1px 1px 1px;
-  padding-inline-start: 0px;
-}
-.main-head li {
-  display: inline;
-  margin-left: 25px;
-  font-size: 0.85em;
-  white-space: nowrap;
-}
-
-.main-column-first{
-  grid-area: content;
-  background-color: #efefef;
-}
-.main-column-first li {
-  list-style-type: none;
-  margin-bottom: 0.75em;
-}
-
-.main-column-second {
-  grid-area: sidebar;
-  border: none;
-}
-.main-column-second ul {
-  margin-top: -20px;
-  margin-left: -30px;
-}
-.main-column-second li {
-  list-style-type: none;
-  margin-top: 10px;
-}
-.main-column-second hr {
-  border: 0;
-  height: 1px;
-  background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
-}
-
-.main-footer {
-  text-align: center;
-  grid-area: footer;
-  background-color: white;
-  display: inline;
-}
-.main-footer span {
-  font-size: 1.5em;
-}
-.main-footer ul {
-  display:inline;
-  margin-top: 1px;
-  margin-bottom: 1px;
-}
-.main-footer li {
-  display:inline;
-  margin-left: 25px;
-  font-size: 0.85em;
-}
-
-.entry:hover {
-  background-color: lightgray;
-}
-.entry h4 {
-  margin-top: 25px;
-  margin-left: 10px;
-  margin-bottom: 0px;
-}
-.entry h5 {
-  margin-left: 20px;
-  margin-top: 5px;
-  margin-bottom: 0px;
-}
-.entry ul {
-  margin-top: 10px;
-  margin-left: 10px;
-}
-.entry p {
-  margin-top: 5px;
-  margin-left: 20px;
-}
-
-.summary {
-  padding-bottom: 0.5em;
-  padding-left: 0.5em;
-}
-.entry .summary {
-  font-size: 1em;
-  margin-top: 1.33em;
-  margin-bottom: 0.0em;
-  font-weight: bold;
-  width: 100%;
-}
-.entry .summary .title {
-  width: 45%;
-  float: left;
-}
-.entry .summary .company {
-  width: 35%;
-  float: left;
-}
-.entry .summary .dates {
-  width: 20%;
-  float: right;
-  text-align: right;
-}
-.entry .summary .clearfix::after {
-  content: "";
-  clear: both;
-  display: table;
-}
-
+a { color: var(--link); text-decoration: none; text-underline-offset: .15em; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 3px solid #f0b429; outline-offset: 3px; border-radius: 2px; }
 .wrapper {
   display: grid;
-  grid-gap: 2px;
-  grid-template-areas:
-    "header"
-    "content"
-    "sidebar"
-    "footer";
+  grid-template-columns: minmax(0, 1.9fr) minmax(250px, .8fr);
+  grid-template-areas: "header header" "content sidebar" "publications publications" "footer footer";
+  gap: 14px;
+  max-width: 1240px;
+  margin: 0 auto;
 }
-@media (min-width: 600px) {
-  .wrapper {
-    grid-template-columns: 5fr 2fr;
-    grid-gap: 10px;
-    grid-template-areas:
-      "header header"
-      "content sidebar"
-      "footer  footer"
-   }
+.wrapper > * {
+  min-width: 0;
+  padding: clamp(18px, 2.5vw, 30px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
 }
-
-/*
-  Just the 6 SVG glyphs from fontawesome (to reduce pageweight)
-    map
-    phone
-    email
-    twitter
-    github
-    linkedin
-  for header and footer links
-*/
-
-@font-face {
-  font-family: 'fontello';
-  src: url('/font/fontello.eot?13630300');
-  src: url('/font/fontello.eot?13630300#iefix') format('embedded-opentype'),
-       url('/font/fontello.woff?13630300') format('woff'),
-       url('/font/fontello.ttf?13630300') format('truetype'),
-       url('/font/fontello.svg?13630300#fontello') format('svg');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-.fontello-icon {
-  font-family: "fontello";
-  font-style: normal;
-  font-weight: normal;
-  speak: never;
- 
-  display: inline-block;
-  text-decoration: inherit;
-  width: 1em;
-  margin-right: .2em;
+.main-head {
+  grid-area: header;
   text-align: center;
-  /* opacity: .8; */
- 
-  /* For safety - reset parent styles, that can break glyph codes*/
-  font-variant: normal;
-  text-transform: none;
- 
-  /* fix buttons height, for twitter bootstrap */
-  line-height: 1em;
- 
-  /* Animation center compensation - margins should be symmetric */
-  /* remove if not needed */
-  margin-left: .2em;
- 
-  /* You can be more comfortable with increased icons size */
-  /* font-size: 120%; */
- 
-  /* Font smoothing. That was taken from TWBS */
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
- 
-  /* Uncomment for 3D effect */
-  /* text-shadow: 1px 1px 1px rgba(127, 127, 127, 0.3); */
+  padding-block: 28px 22px;
 }
-
-.tex sub, .latex sub, .latex sup {
-  text-transform: uppercase;
+.main-head h1 {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
 }
-
-.tex sub, .latex sub {
-  vertical-align: -0.5ex;
-  margin-left: -0.1667em;
-  margin-right: -0.125em;
+.main-head ul, .main-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-
-.tex, .latex, .tex sub, .latex sub {
-  font-size: 1em;
+.main-head li, .main-footer li { font-size: .92rem; white-space: nowrap; }
+.main-head a, .main-footer a { display: inline-flex; align-items: center; gap: .35em; }
+.icon { width: .95em; height: .95em; fill: currentColor; flex-shrink: 0; }
+.main-column-first { grid-area: content; }
+.main-column-second {
+  grid-area: sidebar;
+  background: #f4f0fa;
 }
-
-.latex sup {
-  font-size: 0.85em;
-  vertical-align: 0.15em;
-  margin-left: -0.36em;
-  margin-right: -0.15em;
+.publications {
+  grid-area: publications;
+  width: 100%;
+  justify-self: stretch;
+}
+.main-footer { grid-area: footer; text-align: center; }
+h2 {
+  margin: 20px 0 4px;
+  padding-bottom: 10px;
+  color: var(--accent);
+  font-size: 1.28rem;
+  line-height: 1.25;
+}
+.entry { margin: 0 0 26px; }
+.entry.publications {
+  margin-bottom: 0;
+}
+.entry:last-child { margin-bottom: 0; }
+.entry h3 { margin: 16px 0 3px; font-size: 1rem; }
+.entry p { margin: 4px 0 8px; }
+.entry ul {
+  margin: 8px 0 0;
+  padding-left: 1.15rem;
+  list-style-type: none;
+}
+.entry li { margin: 0 0 11px; }
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 16px;
+  margin: 24px 0 0;
+  padding: 0 0 6px;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.3;
+}
+.entry > .summary:first-child { margin-top: 0; }
+.summary .title {
+  grid-column: 1;
+  min-width: 0;
+  color: var(--accent);
+  font-size: 1.03rem;
+  font-weight: 700;
+}
+.summary .company {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-width: 0;
+  font-weight: 550;
+}
+.summary .dates {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--muted);
+  font-size: .88rem;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+.main-footer { padding-block: 18px; }
+.main-footer span { display: block; margin-bottom: 8px; font-size: 1.05rem; font-weight: 700; }
+.tex sub, .latex sub, .latex sup { text-transform: uppercase; }
+.tex sub, .latex sub { vertical-align: -.5ex; margin-left: -.1667em; margin-right: -.125em; }
+.tex, .latex, .tex sub, .latex sub { font-size: 1em; }
+.latex sup { font-size: .85em; vertical-align: .15em; margin-left: -.36em; margin-right: -.15em; }
+@media screen and (max-width: 760px) {
+  body { padding: 0; }
+  .wrapper {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
+    gap: 8px;
+  }
+  .wrapper > *,
+  .main-column-second > section {
+    grid-column: 1;
+    grid-area: auto;
+    min-width: 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    padding: 20px clamp(16px, 5vw, 26px);
+    margin: 0;
+  }
+  .main-column-second { display: contents; }
+  .main-head { order: 1; }
+  .career-focus { order: 2; }
+  .main-column-first { order: 3; }
+  .publications { order: 4; }
+  .main-column-second > section:not(.career-focus) { order: 4; }
+  .main-footer { order: 5; }
+}
+@media screen and (max-width: 420px) {
+  .main-head li { white-space: normal; }
+  .summary { grid-template-columns: minmax(0, 1fr); }
+  .summary .title, .summary .company, .summary .dates { grid-column: 1; grid-row: auto; text-align: left; }
+}
+@media print {
+  @page { margin: 12mm; }
+  body { padding: 0; color: #111; background: #fff; font-size: 9.5pt; line-height: 1.25; }
+  .wrapper {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(180px, .8fr);
+    grid-template-areas: "header header" "content sidebar" "publications publications" "footer footer";
+    gap: 10pt;
+    max-width: none;
+  }
+  .wrapper > * {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+  }
+  .main-head { padding-block: 0 8pt; border-bottom: 1pt solid var(--line); }
+  .main-head h1 { font-size: 20pt; margin-bottom: 6pt; }
+  .main-head ul, .main-footer ul { gap: 4pt 14pt; }
+  .main-head li, .main-footer li { font-size: 8.5pt; }
+  .main-column-second {
+    padding-left: 10pt;
+    border-left: 1pt solid var(--line);
+  }
+  .main-footer { padding-block: 8pt 0; border-top: 1pt solid var(--line); }
+  a { color: inherit; text-decoration: none; }
+  .entry { margin-bottom: 14pt; }
+  .summary { margin-top: 10pt; padding-bottom: 3pt; break-inside: avoid; }
+  .summary .title { color: #111; font-size: 10pt; }
+  h2 { font-size: 11pt; margin-bottom: 8pt; padding-bottom: 3pt; break-after: avoid; }
+  .entry h3 { font-size: 9.8pt; margin: 8pt 0 2pt; break-after: avoid; }
+  .main-column-second h3 { font-size: 8.75pt; margin: 5pt 0 1.5pt; break-after: avoid; }
+  h3 { break-after: avoid; }
 }
