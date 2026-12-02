@@ -116,11 +116,7 @@ a:focus-visible {
   background: var(--sidebar);
 }
 
-.publications {
-  grid-area: publications;
-  width: 100%;
-  justify-self: stretch;
-}
+.publications { grid-area: publications; }
 
 .main-footer {
   grid-area: footer;
@@ -146,10 +142,6 @@ h2 {
 
 .entry:last-child {
   margin-bottom: 0;
-}
-
-.entry p {
-  margin: 4px 0 8px;
 }
 
 .entry ul {
@@ -255,7 +247,6 @@ h2 {
 
   .wrapper > *,
   .main-column-second > section {
-    grid-column: 1;
     grid-area: auto;
     min-width: 0;
     background: var(--panel);
