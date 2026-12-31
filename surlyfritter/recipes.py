@@ -64,6 +64,8 @@ def recipes(name=None):
         'andes-mint-cookies': 'andes_mint_cookies.html',
         'black-dots-chocolate-aunt-cake': 'black_dots_chocolate_aunt_cake.html',
         'silver-palates-decadent-chocolate-frosting': 'silver_palates_decadent_chocolate_frosting.html',
+        'punchki': 'paczki.html',
+        'paczki': 'paczki.html',
     }
     if name not in names:
         abort(404, f"404: recipe {name} not found")
