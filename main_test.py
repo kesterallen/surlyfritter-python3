@@ -1,5 +1,9 @@
 
+import io
+from types import SimpleNamespace
+
 import main
+from surlyfritter.models import Picture
 
 #TODO: /kid_is, /same-age, /tj, /sbs, 
 # First/middle/last for /picture/add, /picture/delete
@@ -47,6 +51,26 @@ def test_imgp():
     for route in routes:
         r = client.get(f'/{route}/5')
         assert r.status_code == 200
+
+def test_picture_add_ajax_upload(monkeypatch):
+    """Return upload results directly for the browser's one-image requests."""
+    monkeypatch.setattr(
+        Picture,
+        "create",
+        lambda image, name: SimpleNamespace(added_order=1),
+    )
+    main.app.testing = True
+    client = main.app.test_client()
+    response = client.post(
+        "/picture/add",
+        data={"pictures": (io.BytesIO(b"image data"), "test.jpg")},
+        headers={"X-Requested-With": "XMLHttpRequest"},
+    )
+
+    assert response.status_code == 200
+    assert response.json["success"][0].startswith("test_")
+    assert response.json["success"][0].endswith(".jpg")
+    assert response.json["fail"] == []
 
 def test_date():
     main.app.testing = True

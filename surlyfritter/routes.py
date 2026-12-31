@@ -9,7 +9,7 @@ import random
 import re
 
 import dateutil.parser
-from flask import redirect, request, send_file, abort
+from flask import abort, jsonify, redirect, request, send_file
 from google.cloud import storage
 from google.cloud.exceptions import NotFound
 import requests
@@ -404,6 +404,12 @@ def picture_add():
                 names["success"].append(name)
             except UnboundLocalError as err:
                 names["fail"].append((name, err))
+
+        if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+            return jsonify(
+                success=names["success"],
+                fail=[filename for filename, _ in names["fail"]],
+            )
 
         if len(names["fail"]) == 0:
             status = f"succeeded: /p/{picture.added_order}"

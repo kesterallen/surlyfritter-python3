@@ -34,12 +34,13 @@
     {% endif %}
 
     <form 
+      id="picture-upload-form"
       action="/picture/{% if edit_picture %}edit/{{edit_picture.imgp_id}}{% else %}add{% endif %}"
       method="POST" enctype="multipart/form-data"
     >
       <div class="form-group">
         <label for="file">Select Picture{% if not edit_picture %}(s){% endif %}</label>
-        <input type="file" 
+        <input id="file" type="file"
           {% if edit_picture %} name="picture" {% else %} multiple name="pictures" {% endif %}
         >
         {% if edit_picture %}
@@ -75,6 +76,59 @@
         {% endif %}
       </button>
     </form>
+
+    {% if not edit_picture %}
+      <p id="picture-upload-status" role="status" aria-live="polite"></p>
+      <script>
+        const uploadForm = document.getElementById("picture-upload-form");
+        const uploadInput = document.getElementById("file");
+        const uploadStatus = document.getElementById("picture-upload-status");
+        const uploadButton = uploadForm.querySelector('button[type="submit"]');
+
+        uploadForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const files = Array.from(uploadInput.files);
+          if (files.length === 0) {
+            uploadStatus.textContent = "Select at least one picture.";
+            return;
+          }
+
+          const failed = [];
+          uploadButton.disabled = true;
+          try {
+            for (const [index, file] of files.entries()) {
+              uploadStatus.textContent =
+                `Uploading ${index + 1} of ${files.length}: ${file.name}`;
+              const formData = new FormData();
+              formData.append("pictures", file, file.name);
+
+              try {
+                const response = await fetch(uploadForm.action, {
+                  method: "POST",
+                  headers: { "X-Requested-With": "XMLHttpRequest" },
+                  body: formData,
+                });
+                if (!response.ok) {
+                  throw new Error(`Server returned HTTP ${response.status}`);
+                }
+                const result = await response.json();
+                if (result.success.length !== 1 || result.fail.length !== 0) {
+                  throw new Error("The server did not confirm this upload.");
+                }
+              } catch (error) {
+                failed.push(`${file.name}: ${error.message}`);
+              }
+            }
+
+            uploadStatus.textContent = failed.length
+              ? `Finished with ${failed.length} failed upload(s): ${failed.join("; ")}`
+              : `Uploaded ${files.length} picture(s) successfully.`;
+          } finally {
+            uploadButton.disabled = false;
+          }
+        });
+      </script>
+    {% endif %}
 
   </div>
 {% endblock %}
